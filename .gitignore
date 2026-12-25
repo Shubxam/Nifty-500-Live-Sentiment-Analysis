@@ -188,3 +188,8 @@ cython_debug/
 
 # VS Code
 .vscode/*
+
+# local / agent state
+.envrc
+.omo/
+.sisyphus/

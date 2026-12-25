@@ -8,11 +8,10 @@ import pandas as pd
 import pytest
 
 # This adds the 'src' directory to the Python path.
-src_rel_path = '../src'
-src_abs_path = os.path.abspath(src_rel_path)
+src_abs_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'src'))
 
 if src_abs_path not in sys.path:
-    sys.path.append(src_abs_path)
+    sys.path.insert(0, src_abs_path)
     print(f"Added '{src_abs_path}' to sys.path")
 else:
     print(f"'{src_abs_path}' is already in sys.path")

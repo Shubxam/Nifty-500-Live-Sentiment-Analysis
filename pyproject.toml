@@ -132,11 +132,10 @@ skip = "*.ipynb,*.csv,NIFTY_500_live_sentiment.html,*.yml"
 # write-changes = true
 
 [tool.pytest.ini_options]
-python_files = ["*.py"]
+python_files = ["test_*.py", "*_test.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
 testpaths = [
-    "src",
     "tests",
 ]
 
