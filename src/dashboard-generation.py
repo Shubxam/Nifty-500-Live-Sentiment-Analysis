@@ -1,5 +1,7 @@
 # Imports
 
+import os
+
 import pandas as pd
 import plotly.express as px
 from whenever import Instant
@@ -10,7 +12,7 @@ from database import DatabaseManager
 db_manager = DatabaseManager()
 
 # Get data from database
-article_data = db_manager.get_articles()
+article_data = db_manager.get_articles(n=1_000_000)
 ticker_metadata = db_manager.get_ticker_metadata()
 
 # aggregate article scores by ticker name
@@ -70,8 +72,11 @@ datetime_now = now.py_datetime().strftime('%d/%m/%Y %H:%M:%S')
 
 # Generate HTML File with Updated Time and Treemap
 print('Writing HTML')
-with open('../NIFTY_500_live_sentiment.html', 'a') as f:
-    f.truncate(0)  # clear file if something is already written on it
+output_path = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    'NIFTY_500_live_sentiment.html',
+)
+with open(output_path, 'w') as f:
     title = '<h1>NIFTY 500 Stock Sentiment Dashboard</h1>'
     updated = f'<h2>Last updated: {datetime_now} (Timezone: {now.tz})</h2>'
     description = 'This dashboard is updated at 17:30 IST Every Day with sentiment analysis performed on latest scraped news headlines.<br><br>'

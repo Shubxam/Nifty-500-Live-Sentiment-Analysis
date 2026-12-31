@@ -57,10 +57,10 @@ mock_articles_with_sentiment = pd.DataFrame(
         'date_posted': ['2023-01-03', '2023-01-04'],
         'source': ['SourceC', 'SourceD'],
         'article_link': ['link3', 'link4'],
-        'negative_sentiment': [0.1, 0.2],
-        'positive_sentiment': [0.7, 0.6],
-        'neutral_sentiment': [0.2, 0.2],
-        'compound_sentiment': [0.6, 0.4],
+        'Negative': [0.1, 0.2],
+        'Positive': [0.7, 0.6],
+        'Neutral': [0.2, 0.2],
+        'compound': [0.6, 0.4],
     }
 )
 

@@ -186,7 +186,7 @@ def parse_date(
         else:
             try:
                 datetime_object = datetime.strptime(date_string, format).replace(
-                    year=2025
+                    year=now.year
                 )
                 datetime_object = (
                     datetime_object
